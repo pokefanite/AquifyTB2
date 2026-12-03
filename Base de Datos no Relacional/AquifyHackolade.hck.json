@@ -1,0 +1,2556 @@
+{
+  "modelName": "clientes",
+  "collections": [
+    {
+      "collectionName": "empresas",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idEmpresa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "8cda9320-6acd-4318-88bc-3aac2aed35e8",
+          "primaryKey": true,
+          "required": true,
+          "error": {},
+          "childRelationships": [
+            "afa7e620-6532-417d-9bab-3e65c6fdc6f9",
+            "22c0e58a-e7e7-4c44-9e90-b0e11a8190ac",
+            "1ba21745-bff3-48cd-b366-0bccabbe7b50"
+          ]
+        },
+        {
+          "name": "razonSocial",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "3dc232b1-36eb-41e3-b0d9-6e18e74874af",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "ruc",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "01a3c419-d0a1-474d-95ac-5c75f1a84f5d",
+          "required": true,
+          "pattern": "^[0-9]{11}$",
+          "error": {}
+        },
+        {
+          "name": "telefono",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "7a9975a6-0586-4532-ac71-8cb35c2c525f",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "direccion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "ca19f099-5700-49f7-9818-a7737758e566",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "tarifas",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idTarifa",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "error": {},
+                  "required": true,
+                  "GUID": "e2808695-bb2b-478e-a862-c932d02012c6",
+                  "childRelationships": [
+                    "a98934d9-b94b-41f1-b613-b5ce9bb4805d"
+                  ]
+                },
+                {
+                  "name": "idZona",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "GUID": "0df94ed4-1e93-4f0b-8749-0d20af236a29",
+                  "required": true,
+                  "error": {},
+                  "relationshipType": "Foreign Key",
+                  "foreignCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                  "foreignField": [
+                    "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                    "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+                  ],
+                  "parentRelationship": "17197078-1315-4c3d-aec9-47e31e6be8a2"
+                },
+                {
+                  "name": "tipoCliente",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "7b257dd8-5d79-4108-9f2b-593d704422c4",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "precioPorM3",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "required": true,
+                  "GUID": "62a8121f-0e84-4eb0-9afe-0a370dd80c9e",
+                  "mode": "decimal128",
+                  "minimum": 0,
+                  "exclusiveMinimum": true,
+                  "error": {}
+                },
+                {
+                  "name": "fechaVigencia",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "4386cf89-9df9-4f54-a94c-a907560446b2",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "27c47e06-8c2d-470a-b6da-b71acad8a220",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "64dd9183-356f-4196-8fd3-758217f9b11e",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "3a8391cf-a594-48b5-b8ea-3c971f5c43fa"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "zonas",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idZona",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "error": {},
+          "primaryKey": true,
+          "required": true,
+          "GUID": "86c093bd-1aad-4b92-bd44-d6475aff16cf",
+          "childRelationships": [
+            "cc5552e8-1733-46ba-b4cd-9b92c78b2a88",
+            "17197078-1315-4c3d-aec9-47e31e6be8a2",
+            "0b942fec-3a20-4a5c-baeb-77c521e60a94",
+            "b4587950-1e06-4a63-9d92-1fe01dc4d1d5"
+          ]
+        },
+        {
+          "name": "nombreZona",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "74a1af32-c2fb-4e8a-8160-bc7bd9b1fff2",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 100,
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "6f136070-1461-4e3f-9da2-a4ff9cc553b7",
+          "name": "descripcion",
+          "error": {}
+        },
+        {
+          "name": "rutas",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idRuta",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "GUID": "963bd181-5b0a-40b7-8920-36cba63ceb8a",
+                  "required": true,
+                  "error": {},
+                  "childRelationships": [
+                    "b65a9b76-d8b0-4451-a9f3-e97dda37e3a0"
+                  ]
+                },
+                {
+                  "name": "origen",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "22782a5f-bc22-43ac-8f49-a1244d60429d",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "destino",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "5c44cbd2-63ab-48d9-90fe-1e1d357a8191",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "distancia",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "db1699e0-c525-4168-98ab-e22419e70d59",
+                  "mode": "decimal128",
+                  "required": true,
+                  "minimum": 0,
+                  "exclusiveMinimum": true,
+                  "error": {}
+                },
+                {
+                  "name": "descripcion",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "68a93994-5ea3-4372-8c2c-4fd79853193b",
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "d7cf6968-3972-4a37-8e13-3f16074b2dee",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "5f98d8e2-e08b-41b0-a9ed-38fd7f3d525f",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "87715714-1279-4cbc-a560-9ea8b45bb873"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "metodosPago",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idMetodoPago",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "346ea023-abea-41b7-a1db-5d912d99fa82",
+          "primaryKey": true,
+          "required": true,
+          "error": {},
+          "childRelationships": [
+            "1745617c-d84d-4670-9776-198f12c37cf4"
+          ]
+        },
+        {
+          "name": "nombreMetodo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "cbd07884-d205-4773-95d3-8c56c7397b37",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "bd3c35bc-47f9-4bf1-a9fa-4183f5e9e467"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "camiones",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idCamion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "error": {},
+          "primaryKey": true,
+          "required": true,
+          "GUID": "56f9e281-8082-4732-a036-d644b56d0c88",
+          "childRelationships": [
+            "7a2e2317-1448-4e59-8bba-0b9042d761fb"
+          ]
+        },
+        {
+          "name": "idEmpresa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "2d132bdd-e138-467b-9bbd-63560f363660",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "foreignField": [
+            "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+            "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+          ],
+          "parentRelationship": "22c0e58a-e7e7-4c44-9e90-b0e11a8190ac",
+          "error": {}
+        },
+        {
+          "name": "placa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "058b58ee-ec2b-4d92-ac67-591bf370f039",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "capacidad",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "17841b65-a195-4149-ad46-1681eb510db5",
+          "mode": "decimal128",
+          "required": true,
+          "minimum": 1,
+          "maximum": 50,
+          "error": {}
+        },
+        {
+          "name": "modelo",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "88955fed-039e-4ec0-9e53-c4494083c118",
+          "required": true,
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "b2c068d9-ffdb-4b67-9f16-069ab23ac0ec",
+          "name": "estado",
+          "required": true,
+          "enum": [
+            "Operativo",
+            "En Mantenimiento",
+            "Fuera de Servicio"
+          ],
+          "error": {
+            "enum": false,
+            "enums": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "name": "mantenimientos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idMantenimiento",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "error": {},
+                  "required": true,
+                  "GUID": "338839bf-f993-4b40-8050-60b693e55eda"
+                },
+                {
+                  "name": "tipoMantenimiento",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "d8920e8a-2a34-4b75-88df-bc2c59e2d55c",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "fechaMantenimiento",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "c6cb53ac-79d5-41b0-9502-ebf068ff4fe0",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "costo",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "dfc57d3e-0d39-4bc4-88d2-d2cbc245ad49",
+                  "mode": "decimal128",
+                  "required": true,
+                  "minimum": 0,
+                  "error": {}
+                },
+                {
+                  "name": "descripcion",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "c4e9c2c9-10a9-4942-b30b-bf4dc2b6151f",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "8dca16f9-f229-4d5c-8005-eed1139fc431",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "15dc04d8-c149-4f29-946b-14a8d52ee7b9",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "bb78d4e5-76af-4f62-8dab-46018d62b19a"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "2e42a821-40a3-4ce1-a287-31269ef2db64",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "conductores",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idConductor",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "0ac393e1-6cad-4525-a419-5609bd46e0cf",
+          "required": true,
+          "primaryKey": true,
+          "error": {},
+          "childRelationships": [
+            "9894c96b-d17c-4a06-bdaa-388fa96b0311"
+          ]
+        },
+        {
+          "name": "idEmpresa",
+          "type": "objectId",
+          "isActivated": true,
+          "GUID": "5f1c37ca-cb29-4ec3-bdb1-4d9c2797cc8b",
+          "hackoladeMeta": {},
+          "default": "",
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "foreignField": [
+            "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+            "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+          ],
+          "parentRelationship": "afa7e620-6532-417d-9bab-3e65c6fdc6f9",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "nombre",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "5ec6fb2e-0b91-45ab-ad34-74bf1d32187a",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "apellido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "3529acf4-ae54-4c00-a495-6155cc6dfa06",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "telefono",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "7d3960c9-0c5c-4e2c-8578-797e55f773f2",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "licencia",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "f73dd528-8bea-4525-8a35-47ebef6a2b05",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "estado",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "e19a3882-f44e-4409-98cb-a3284fb9721b",
+          "required": true,
+          "enum": [
+            "Activo",
+            "Inactivo"
+          ],
+          "error": {
+            "enum": false,
+            "enums": [
+              false,
+              false
+            ]
+          }
+        },
+        {
+          "name": "turnos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idTurno",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "GUID": "0e6093df-d551-40d6-b7e4-6adba9696535",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "inicioTurno",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "e4669f73-83fe-46be-ba45-ba25e9817d06",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "finTurno",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "ca0e65a4-e50e-41e9-bd93-dc9227356b2f",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "60b9eb1d-20f3-421f-b425-9c2fe0889e3d",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "c2f06d16-3628-42a1-9edb-7816c034ad42",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "9eadbfe1-8825-4357-bb8c-5465d46261e6"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "clientes",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idCliente",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "5ca6cca7-df13-4a48-a57d-21447c6bea5c",
+          "primaryKey": true,
+          "required": true,
+          "error": {},
+          "childRelationships": [
+            "a227bde6-fc62-47e5-adb8-60ed0a713097"
+          ]
+        },
+        {
+          "name": "idZona",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "896048c0-0c07-42c4-befa-dc47be416db4",
+          "required": true,
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "foreignField": [
+            "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+            "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+          ],
+          "parentRelationship": "0b942fec-3a20-4a5c-baeb-77c521e60a94"
+        },
+        {
+          "name": "idEmpresa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "defc944c-7b99-4a9f-acac-2d9ffa0d7b42",
+          "required": true,
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "foreignField": [
+            "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+            "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+          ],
+          "parentRelationship": "1ba21745-bff3-48cd-b366-0bccabbe7b50"
+        },
+        {
+          "name": "nombre",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "75d64a16-2bc3-429c-b520-9e08369ffc56",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "telefono",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "b00b11d6-3ee8-41a1-8b2e-439927ad66b5",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "direccion",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "8eae17bc-7cc1-43f0-9cb0-86370a4e162b",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "tipoCliente",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "eae5a072-8483-43bf-a540-d99514d2d23c",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "estado",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "d9b5d3dd-73d7-4ee6-a5e2-f1a8d6bb08b7",
+          "required": true,
+          "enum": [
+            "Activo",
+            "Inactivo",
+            "Suspendido"
+          ],
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "c11df3d2-4943-4fba-bd89-d5776a58a328"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "pedidos",
+      "type": "object",
+      "properties": [
+        {
+          "name": "idPedido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "GUID": "2ef3e23e-449f-4500-93e6-138cca772080",
+          "required": true,
+          "primaryKey": true,
+          "error": {}
+        },
+        {
+          "name": "idEmpresa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "objectId",
+          "error": {},
+          "required": true,
+          "GUID": "69286239-ea9a-4041-92cc-5d194e43e280"
+        },
+        {
+          "name": "cliente",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "idCliente",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "required": true,
+              "GUID": "cad70cce-8b99-4915-b8d4-f865f99102fb",
+              "relationshipType": "Foreign Key",
+              "foreignCollection": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+              "foreignField": [
+                "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+                "5ca6cca7-df13-4a48-a57d-21447c6bea5c"
+              ],
+              "parentRelationship": "a227bde6-fc62-47e5-adb8-60ed0a713097"
+            },
+            {
+              "name": "nombre",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "e5aa315a-53c0-4164-b73a-bc1b6e9ecda3",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "tipoCliente",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "5bed6c65-0256-460f-885d-35d4e3300d2f",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "GUID": "808881bb-5845-437b-9f22-75f87103f06f",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "tarifa",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "idTarifa",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "error": {},
+              "required": true,
+              "GUID": "14539214-9316-48c5-97d5-056ab9e29bdf",
+              "relationshipType": "Foreign Key",
+              "foreignCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+              "foreignField": [
+                "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+                "64dd9183-356f-4196-8fd3-758217f9b11e",
+                "27c47e06-8c2d-470a-b6da-b71acad8a220",
+                "e2808695-bb2b-478e-a862-c932d02012c6"
+              ],
+              "parentRelationship": "a98934d9-b94b-41f1-b613-b5ce9bb4805d"
+            },
+            {
+              "name": "idZona",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "objectId",
+              "GUID": "a390dd9e-9389-4fe0-b2f3-44f984077e00",
+              "relationshipType": "Foreign Key",
+              "foreignCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+              "foreignField": [
+                "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+              ],
+              "parentRelationship": "cc5552e8-1733-46ba-b4cd-9b92c78b2a88",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "tipoCliente",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "325452c6-d827-4286-9bd1-6811ed2bd0f8",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "precioPorM3",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "required": true,
+              "GUID": "90be448a-489f-4faa-8e28-db618024df4b",
+              "mode": "decimal128",
+              "minimum": 0,
+              "exclusiveMinimum": true,
+              "error": {}
+            },
+            {
+              "name": "fechaVigencia",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "GUID": "3ddf41e7-ecdf-4b15-a996-907e03b534f6",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "GUID": "131f2741-6e7d-4631-a0fb-e9e6025a514c",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "fechaPedido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "date",
+          "primaryKey": false,
+          "GUID": "0e7e2cbf-bada-4969-b728-6ac08ceb8178",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "volumenSolicitado",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "GUID": "26300d88-8505-48af-8cee-019dcafa2abb",
+          "mode": "decimal128",
+          "required": true,
+          "minimum": 0,
+          "exclusiveMinimum": true,
+          "error": {}
+        },
+        {
+          "name": "direccionPedido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "86c43cdd-1ef2-4047-bdda-b9fd03c9f2c5",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "estadoPedido",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "a71f8dba-0476-403b-8044-beea9c7b96fd",
+          "required": true,
+          "enum": [
+            "Programado",
+            "Pendiente",
+            "Realizado",
+            "Cancelado"
+          ],
+          "error": {}
+        },
+        {
+          "name": "entregas",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idEntrega",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "error": {},
+                  "required": true,
+                  "GUID": "361a6ef3-2c7f-4980-9ca9-29718a9977a8"
+                },
+                {
+                  "name": "conductor",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "idConductor",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "objectId",
+                      "error": {},
+                      "required": true,
+                      "GUID": "8c6a4c11-6553-4413-8a11-6f43caeea792",
+                      "relationshipType": "Foreign Key",
+                      "foreignCollection": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+                      "foreignField": [
+                        "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+                        "0ac393e1-6cad-4525-a419-5609bd46e0cf"
+                      ],
+                      "parentRelationship": "9894c96b-d17c-4a06-bdaa-388fa96b0311"
+                    },
+                    {
+                      "name": "nombreCompleto",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "613e11a1-c684-43a2-b436-ef1bf585948f",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "GUID": "c43344e8-0904-4964-9d37-bce37cf9190f",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "camion",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "idCamion",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "objectId",
+                      "error": {},
+                      "required": true,
+                      "GUID": "e598583b-c591-4eb1-bd10-62cc2f9b4114",
+                      "relationshipType": "Foreign Key",
+                      "foreignCollection": "2e42a821-40a3-4ce1-a287-31269ef2db64",
+                      "foreignField": [
+                        "2e42a821-40a3-4ce1-a287-31269ef2db64",
+                        "56f9e281-8082-4732-a036-d644b56d0c88"
+                      ],
+                      "parentRelationship": "7a2e2317-1448-4e59-8bba-0b9042d761fb"
+                    },
+                    {
+                      "name": "placa",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "b264f2dc-3172-4162-a948-5392563b4b85",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "error": {},
+                  "required": true,
+                  "GUID": "51860a86-6ab2-4951-b429-6e25b202247d"
+                },
+                {
+                  "name": "ruta",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "idRuta",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "objectId",
+                      "error": {},
+                      "required": true,
+                      "GUID": "815bb67e-a14d-4559-9cf2-1bba51e7f900",
+                      "relationshipType": "Foreign Key",
+                      "foreignCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                      "foreignField": [
+                        "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                        "5f98d8e2-e08b-41b0-a9ed-38fd7f3d525f",
+                        "d7cf6968-3972-4a37-8e13-3f16074b2dee",
+                        "963bd181-5b0a-40b7-8920-36cba63ceb8a"
+                      ],
+                      "parentRelationship": "b65a9b76-d8b0-4451-a9f3-e97dda37e3a0"
+                    },
+                    {
+                      "name": "idZona",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "objectId",
+                      "error": {},
+                      "required": true,
+                      "GUID": "41977037-b1fa-475a-addc-b75108b9cc1b",
+                      "relationshipType": "Foreign Key",
+                      "foreignCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                      "foreignField": [
+                        "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+                        "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+                      ],
+                      "parentRelationship": "b4587950-1e06-4a63-9d92-1fe01dc4d1d5"
+                    },
+                    {
+                      "name": "origen",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "ab36cf37-7e3d-45c4-88af-3ccd36ae049e",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "destino",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "d9f9fed3-b024-42c6-b1c0-6911a2749f34",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "GUID": "0d913e66-8d5a-4333-b003-22f04e464c70",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "fechaEntrega",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "1ba281fe-fe50-49ec-b642-3d0bc4d438f1",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "volumenEntregado",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "GUID": "e9204647-fd56-4d69-8782-511f92b0fe10",
+                  "mode": "decimal128",
+                  "required": true,
+                  "minimum": 0,
+                  "exclusiveMinimum": false,
+                  "error": {}
+                },
+                {
+                  "name": "estadoEntrega",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "960b9589-278d-4822-ac3e-2441b42665be",
+                  "required": true,
+                  "enum": [
+                    "Pendiente",
+                    "Parcial",
+                    "Realizado",
+                    "Cancelado"
+                  ],
+                  "error": {}
+                },
+                {
+                  "name": "incidencias",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "array",
+                  "properties": [
+                    {
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "document",
+                      "properties": [
+                        {
+                          "name": "idIncidencia",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "objectId",
+                          "error": {},
+                          "required": true,
+                          "GUID": "f746c755-05a8-47dd-bbbb-23e2aded951e"
+                        },
+                        {
+                          "name": "tipoIncidencia",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "string",
+                          "GUID": "ef57f7c2-c289-48d8-b0a1-7c9958947ef8",
+                          "required": true,
+                          "error": {}
+                        },
+                        {
+                          "name": "descripcion",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "string",
+                          "GUID": "c8baa281-6dbb-4850-899f-1fe28ab128fd",
+                          "required": true,
+                          "error": {}
+                        },
+                        {
+                          "name": "fechaIncidencia",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "date",
+                          "primaryKey": false,
+                          "GUID": "eac85699-8308-4369-9e3a-286a21713148",
+                          "required": true,
+                          "error": {}
+                        },
+                        {
+                          "name": "estadoIncidencia",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "string",
+                          "GUID": "e8735e23-80b3-4435-b199-ca9b0cc66a98",
+                          "required": true,
+                          "enum": [
+                            "Pendiente",
+                            "Resuelta"
+                          ],
+                          "error": {}
+                        }
+                      ],
+                      "additionalProperties": false,
+                      "error": {},
+                      "GUID": "cba2b562-e186-45a1-865d-e3854a9db05f",
+                      "arrayItem": true
+                    }
+                  ],
+                  "additionalItems": true,
+                  "GUID": "5aaf2f4c-0445-46cc-89ce-d3d2168c8c9d",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "39e0c2d6-0c29-46c3-ac64-1703cca0f529",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "error": {},
+          "required": true,
+          "GUID": "84984373-66ca-456f-9f88-86b9a7313ddd"
+        },
+        {
+          "name": "pagos",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "idPago",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "objectId",
+                  "GUID": "a26bb4f4-8fb6-45f9-bee1-95d6118e4ac5",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "metodoPago",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "idMetodoPago",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "objectId",
+                      "error": {},
+                      "required": true,
+                      "GUID": "d0d67795-f45e-43fe-96dd-ff42c045fab0",
+                      "relationshipType": "Foreign Key",
+                      "foreignCollection": "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+                      "foreignField": [
+                        "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+                        "346ea023-abea-41b7-a1db-5d912d99fa82"
+                      ],
+                      "parentRelationship": "1745617c-d84d-4670-9776-198f12c37cf4"
+                    },
+                    {
+                      "name": "nombreMetodo",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "f5d96a0b-ae2d-4682-9c4a-a35a23d40fe9",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "GUID": "1ff5e22f-66f5-4904-991d-7a450689684a",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "fechaPago",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "error": {},
+                  "required": true,
+                  "GUID": "891961b7-eb6d-4de2-a829-ee9ba8f5eaa0"
+                },
+                {
+                  "name": "monto",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "required": true,
+                  "GUID": "538ba101-924c-484e-8c29-18f3428009f4",
+                  "mode": "decimal128",
+                  "exclusiveMinimum": true,
+                  "minimum": 0,
+                  "error": {}
+                },
+                {
+                  "name": "estadoPago",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "2796c78b-dba1-412e-af01-09bd6040d1b6",
+                  "required": true,
+                  "enum": [
+                    "Procesado",
+                    "Pendiente",
+                    "Cancelado"
+                  ],
+                  "error": {
+                    "enum": false,
+                    "enums": [
+                      false,
+                      false,
+                      false
+                    ]
+                  }
+                },
+                {
+                  "name": "comprobante",
+                  "type": "multiple",
+                  "properties": [
+                    {
+                      "name": "properties",
+                      "properties": [
+                        {
+                          "name": "idComprobante",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "objectId",
+                          "error": {},
+                          "required": true,
+                          "GUID": "c70f98ac-643a-4925-9635-4acdc00418d7"
+                        },
+                        {
+                          "name": "numeroComprobante",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "string",
+                          "GUID": "727012c9-f222-4997-bb34-38f3f34b317c",
+                          "required": true,
+                          "error": {}
+                        },
+                        {
+                          "name": "tipoComprobante",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "string",
+                          "GUID": "30e2c831-c2ef-436e-ae09-1d8c25564206",
+                          "required": true,
+                          "enum": [
+                            "Boleta",
+                            "Factura"
+                          ],
+                          "error": {}
+                        },
+                        {
+                          "name": "fechaEmision",
+                          "hackoladeMeta": {},
+                          "isActivated": true,
+                          "type": "date",
+                          "primaryKey": false,
+                          "GUID": "84e2aea3-9771-4878-986d-682c7275a53c",
+                          "required": true,
+                          "error": {}
+                        }
+                      ],
+                      "type": "document",
+                      "childType": "multipleDocument",
+                      "hackoladeMeta": {
+                        "disableAppend": true,
+                        "disableDelete": true,
+                        "disableReference": true
+                      },
+                      "GUID": "2b71471d-bdcf-46d5-9c5a-c2bb9c8d7f11",
+                      "multipleParentType": "document"
+                    }
+                  ],
+                  "multipleTypes": [
+                    {
+                      "type": "document",
+                      "additionalProperties": false,
+                      "GUID": "b5d486bd-f703-432e-93e7-372d3e775c56"
+                    },
+                    {
+                      "isActivated": true,
+                      "type": "null",
+                      "GUID": "dde453bc-6076-44a3-8c3a-aa195476158c"
+                    }
+                  ],
+                  "isActivated": true,
+                  "GUID": "808fdef9-712c-48c6-9306-c227dd055619",
+                  "hackoladeMeta": {},
+                  "required": false,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "error": {},
+              "GUID": "cefcc3b7-4fd5-4fd2-9a28-a0f00940fc0e",
+              "arrayItem": true
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "844d7551-671d-4069-9bec-ebbde3d7fe20",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "f66dbced-09db-4997-a726-e33d02c02492"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Strict",
+      "validationAction": "Error",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "bucketId": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "buckets": [
+    {
+      "name": "Aquify",
+      "type": "bucket",
+      "collectionIds": [
+        "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+        "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+        "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+        "2e42a821-40a3-4ce1-a287-31269ef2db64",
+        "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+        "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+        "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "bdc05564-e81a-4c35-ae84-9f7e437ba021",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "views": [],
+  "relationships": [
+    {
+      "name": "|",
+      "relationshipType": "Foreign Key",
+      "parentField": [],
+      "parentCardinality": "1",
+      "childField": [],
+      "isActivated": true,
+      "childCardinality": "1",
+      "GUID": "e813f30b-8440-4db1-b155-4b0701e7ec5d",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "name": "fk_empresas_idEmpresa_to_Conductores_empresaId",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+          "5f1c37ca-cb29-4ec3-bdb1-4d9c2797cc8b"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "childCollection": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+      "GUID": "afa7e620-6532-417d-9bab-3e65c6fdc6f9",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "f5d4bdca-ce37-4edc-abd3-a5aae09f47fb",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1561.5,
+            "y": 1694.9999980926514
+          },
+          {
+            "x": 1561.5,
+            "y": 1652.4999985694885
+          },
+          {
+            "x": 1617.8499995231628,
+            "y": 1652.4999985694885
+          },
+          {
+            "x": 1617.8499995231628,
+            "y": 1609.9999990463257
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_empresas_idEmpresa_to_camiones_empresaId",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "2e42a821-40a3-4ce1-a287-31269ef2db64",
+          "2d132bdd-e138-467b-9bbd-63560f363660"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "childCollection": "2e42a821-40a3-4ce1-a287-31269ef2db64",
+      "GUID": "22c0e58a-e7e7-4c44-9e90-b0e11a8190ac",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "2cf490f4-cfa1-4053-8919-18a674e64c56",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1392,
+            "y": 1776.3333314259846
+          },
+          {
+            "x": 1468.7999997615814,
+            "y": 1776.3333314259846
+          },
+          {
+            "x": 1468.7999997615814,
+            "y": 1483.4999990463257
+          },
+          {
+            "x": 1545.5999995231628,
+            "y": 1483.4999990463257
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "fk_metodosPago_idMetodoPago_to_pedidos_pagos.[0].metodoPago.idMetodoPago",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+          "346ea023-abea-41b7-a1db-5d912d99fa82"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "844d7551-671d-4069-9bec-ebbde3d7fe20",
+          "cefcc3b7-4fd5-4fd2-9a28-a0f00940fc0e",
+          "1ff5e22f-66f5-4904-991d-7a450689684a",
+          "d0d67795-f45e-43fe-96dd-ff42c045fab0"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "1745617c-d84d-4670-9776-198f12c37cf4",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "3d211d4a-1a4d-40fd-89a4-df1014bfdfe1",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1971.6527768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1971.6527768241035,
+            "y": 2014.9999976158142
+          },
+          {
+            "x": 2155.4999980926514,
+            "y": 2014.9999976158142
+          },
+          {
+            "x": 2155.4999980926514,
+            "y": 1956.9999980926514
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_camiones_idCamion_to_pedidos_entregas.[0].camion.idCamion",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "2e42a821-40a3-4ce1-a287-31269ef2db64",
+          "56f9e281-8082-4732-a036-d644b56d0c88"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "84984373-66ca-456f-9f88-86b9a7313ddd",
+          "39e0c2d6-0c29-46c3-ac64-1703cca0f529",
+          "51860a86-6ab2-4951-b429-6e25b202247d",
+          "e598583b-c591-4eb1-bd10-62cc2f9b4114"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "2e42a821-40a3-4ce1-a287-31269ef2db64",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "7a2e2317-1448-4e59-8bba-0b9042d761fb",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "94c0a415-1aa5-4901-8195-67a24ffef916",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1645.2777768241035,
+            "y": 2584.999997138977
+          },
+          {
+            "x": 1518.6388884120518,
+            "y": 2584.999997138977
+          },
+          {
+            "x": 1518.6388884120518,
+            "y": 1866.666664759318
+          },
+          {
+            "x": 1392,
+            "y": 1866.666664759318
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "fk_Conductores_idConductor_to_pedidos_entregas.[0].conductor.idConductor",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+          "0ac393e1-6cad-4525-a419-5609bd46e0cf"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "84984373-66ca-456f-9f88-86b9a7313ddd",
+          "39e0c2d6-0c29-46c3-ac64-1703cca0f529",
+          "c43344e8-0904-4964-9d37-bce37cf9190f",
+          "8c6a4c11-6553-4413-8a11-6f43caeea792"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "9894c96b-d17c-4a06-bdaa-388fa96b0311",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "68e49121-1f0e-4fef-8a18-a5755e72b9ea",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1691.9027768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1691.9027768241035,
+            "y": 2010.4999976158142
+          },
+          {
+            "x": 1561.5,
+            "y": 2010.4999976158142
+          },
+          {
+            "x": 1561.5,
+            "y": 1947.9999980926514
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_empresas_tarifas.[0].idTarifa_to_pedidos_tarifa.idTarifa",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "64dd9183-356f-4196-8fd3-758217f9b11e",
+          "27c47e06-8c2d-470a-b6da-b71acad8a220",
+          "e2808695-bb2b-478e-a862-c932d02012c6"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "131f2741-6e7d-4631-a0fb-e9e6025a514c",
+          "14539214-9316-48c5-97d5-056ab9e29bdf"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "a98934d9-b94b-41f1-b613-b5ce9bb4805d",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "73af9bb1-4a16-450c-bfef-19d0deeedbff",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1738.5277768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1738.5277768241035,
+            "y": 1841.4999980926514
+          },
+          {
+            "x": 1690.0999995231628,
+            "y": 1841.4999980926514
+          },
+          {
+            "x": 1690.0999995231628,
+            "y": 1609.9999990463257
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_zonas_idZona_to_pedidos_tarifa.idZona",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "131f2741-6e7d-4631-a0fb-e9e6025a514c",
+          "a390dd9e-9389-4fe0-b2f3-44f984077e00"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "cc5552e8-1733-46ba-b4cd-9b92c78b2a88",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "d5af3822-d049-48e0-9e0f-13d79f6c55ac",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1925.0277768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1925.0277768241035,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1959.9999985694885,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1959.9999985694885,
+            "y": 1281
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_zonas_idZona_to_empresas_tarifas.[0].idZona",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "64dd9183-356f-4196-8fd3-758217f9b11e",
+          "27c47e06-8c2d-470a-b6da-b71acad8a220",
+          "0df94ed4-1e93-4f0b-8749-0d20af236a29"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "childCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "GUID": "17197078-1315-4c3d-aec9-47e31e6be8a2",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "fa9fd90f-89fa-4b93-85a9-6b95e64bd4a7",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1690.0999995231628,
+            "y": 1356.9999990463257
+          },
+          {
+            "x": 1690.0999995231628,
+            "y": 1318.9999995231628
+          },
+          {
+            "x": 1821.9999985694885,
+            "y": 1318.9999995231628
+          },
+          {
+            "x": 1821.9999985694885,
+            "y": 1281
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_clientes_idCliente_to_pedidos_cliente.idCliente",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+          "5ca6cca7-df13-4a48-a57d-21447c6bea5c"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "808881bb-5845-437b-9f22-75f87103f06f",
+          "cad70cce-8b99-4915-b8d4-f865f99102fb"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "a227bde6-fc62-47e5-adb8-60ed0a713097",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "33066266-adb4-48e6-8598-84d9acebc3e5",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1785.1527768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1785.1527768241035,
+            "y": 1984.9999976158142
+          },
+          {
+            "x": 1852.4999990463257,
+            "y": 1984.9999976158142
+          },
+          {
+            "x": 1852.4999990463257,
+            "y": 1896.9999980926514
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_zonas_idZona_to_clientes_idZona",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+          "896048c0-0c07-42c4-befa-dc47be416db4"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "childCollection": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+      "GUID": "0b942fec-3a20-4a5c-baeb-77c521e60a94",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "58af4920-dce7-4f03-9c50-fe196a054db3",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1887.333332379659,
+            "y": 1715.9999980926514
+          },
+          {
+            "x": 1887.333332379659,
+            "y": 1498.4999990463257
+          },
+          {
+            "x": 2005.9999985694885,
+            "y": 1498.4999990463257
+          },
+          {
+            "x": 2005.9999985694885,
+            "y": 1281
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_empresas_idEmpresa_to_clientes_idEmpresa",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+          "8cda9320-6acd-4318-88bc-3aac2aed35e8"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+          "defc944c-7b99-4a9f-acac-2d9ffa0d7b42"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+      "childCollection": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+      "GUID": "1ba21745-bff3-48cd-b366-0bccabbe7b50",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "0e1bc4d4-2714-4c57-9587-81d67ddadd52",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1817.6666657129924,
+            "y": 1715.9999980926514
+          },
+          {
+            "x": 1817.6666657129924,
+            "y": 1662.9999985694885
+          },
+          {
+            "x": 1762.3499995231628,
+            "y": 1662.9999985694885
+          },
+          {
+            "x": 1762.3499995231628,
+            "y": 1609.9999990463257
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_zonas_rutas.[0].idRuta_to_pedidos_entregas.[0].ruta.idRuta",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "5f98d8e2-e08b-41b0-a9ed-38fd7f3d525f",
+          "d7cf6968-3972-4a37-8e13-3f16074b2dee",
+          "963bd181-5b0a-40b7-8920-36cba63ceb8a"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "84984373-66ca-456f-9f88-86b9a7313ddd",
+          "39e0c2d6-0c29-46c3-ac64-1703cca0f529",
+          "0d913e66-8d5a-4333-b003-22f04e464c70",
+          "815bb67e-a14d-4559-9cf2-1bba51e7f900"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "b65a9b76-d8b0-4451-a9f3-e97dda37e3a0",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "66ecb5eb-5d73-484e-be75-308e6a235a26",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1878.4027768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1878.4027768241035,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1913.9999985694885,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1913.9999985694885,
+            "y": 1281
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    },
+    {
+      "name": "fk_zonas_idZona_to_pedidos_entregas.[0].ruta.idZona",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+          "86c093bd-1aad-4b92-bd44-d6475aff16cf"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+          "84984373-66ca-456f-9f88-86b9a7313ddd",
+          "39e0c2d6-0c29-46c3-ac64-1703cca0f529",
+          "0d913e66-8d5a-4333-b003-22f04e464c70",
+          "41977037-b1fa-475a-addc-b75108b9cc1b"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+      "childCollection": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+      "GUID": "b4587950-1e06-4a63-9d92-1fe01dc4d1d5",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "8f683ff9-f889-4cb6-99f6-ce8b4057cca6",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 1831.7777768241035,
+            "y": 2072.999997138977
+          },
+          {
+            "x": 1831.7777768241035,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1867.9999985694885,
+            "y": 1676.9999985694885
+          },
+          {
+            "x": 1867.9999985694885,
+            "y": 1281
+          }
+        ],
+        "sides": [
+          "top",
+          "bottom"
+        ]
+      }
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "bdc05564-e81a-4c35-ae84-9f7e437ba021": "Aquify",
+    "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92": "empresas",
+    "8cda9320-6acd-4318-88bc-3aac2aed35e8": "idEmpresa",
+    "3dc232b1-36eb-41e3-b0d9-6e18e74874af": "razonSocial",
+    "01a3c419-d0a1-474d-95ac-5c75f1a84f5d": "ruc",
+    "7a9975a6-0586-4532-ac71-8cb35c2c525f": "telefono",
+    "ca19f099-5700-49f7-9818-a7737758e566": "direccion",
+    "64dd9183-356f-4196-8fd3-758217f9b11e": "tarifas",
+    "45c52f74-12c8-4ed8-8272-124d8e4d6862": "zonas",
+    "86c093bd-1aad-4b92-bd44-d6475aff16cf": "idZona",
+    "74a1af32-c2fb-4e8a-8160-bc7bd9b1fff2": "nombreZona",
+    "6f136070-1461-4e3f-9da2-a4ff9cc553b7": "descripcion",
+    "5f98d8e2-e08b-41b0-a9ed-38fd7f3d525f": "rutas",
+    "cbff893b-2c70-4a36-a0a2-d0ceede872b5": "metodosPago",
+    "346ea023-abea-41b7-a1db-5d912d99fa82": "idMetodoPago",
+    "cbd07884-d205-4773-95d3-8c56c7397b37": "nombreMetodo",
+    "2e42a821-40a3-4ce1-a287-31269ef2db64": "camiones",
+    "56f9e281-8082-4732-a036-d644b56d0c88": "idCamion",
+    "2d132bdd-e138-467b-9bbd-63560f363660": "idEmpresa",
+    "058b58ee-ec2b-4d92-ac67-591bf370f039": "placa",
+    "17841b65-a195-4149-ad46-1681eb510db5": "capacidad",
+    "88955fed-039e-4ec0-9e53-c4494083c118": "modelo",
+    "b2c068d9-ffdb-4b67-9f16-069ab23ac0ec": "estado",
+    "15dc04d8-c149-4f29-946b-14a8d52ee7b9": "mantenimientos",
+    "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209": "conductores",
+    "0ac393e1-6cad-4525-a419-5609bd46e0cf": "idConductor",
+    "5f1c37ca-cb29-4ec3-bdb1-4d9c2797cc8b": "idEmpresa",
+    "5ec6fb2e-0b91-45ab-ad34-74bf1d32187a": "nombre",
+    "3529acf4-ae54-4c00-a495-6155cc6dfa06": "apellido",
+    "7d3960c9-0c5c-4e2c-8578-797e55f773f2": "telefono",
+    "f73dd528-8bea-4525-8a35-47ebef6a2b05": "licencia",
+    "e19a3882-f44e-4409-98cb-a3284fb9721b": "estado",
+    "c2f06d16-3628-42a1-9edb-7816c034ad42": "turnos",
+    "d4584ef7-ff78-4d38-b232-12d5a099d72b": "clientes",
+    "5ca6cca7-df13-4a48-a57d-21447c6bea5c": "idCliente",
+    "896048c0-0c07-42c4-befa-dc47be416db4": "idZona",
+    "defc944c-7b99-4a9f-acac-2d9ffa0d7b42": "idEmpresa",
+    "75d64a16-2bc3-429c-b520-9e08369ffc56": "nombre",
+    "b00b11d6-3ee8-41a1-8b2e-439927ad66b5": "telefono",
+    "8eae17bc-7cc1-43f0-9cb0-86370a4e162b": "direccion",
+    "eae5a072-8483-43bf-a540-d99514d2d23c": "tipoCliente",
+    "d9b5d3dd-73d7-4ee6-a5e2-f1a8d6bb08b7": "estado",
+    "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac": "pedidos",
+    "2ef3e23e-449f-4500-93e6-138cca772080": "idPedido",
+    "69286239-ea9a-4041-92cc-5d194e43e280": "idEmpresa",
+    "808881bb-5845-437b-9f22-75f87103f06f": "cliente",
+    "cad70cce-8b99-4915-b8d4-f865f99102fb": "idCliente",
+    "131f2741-6e7d-4631-a0fb-e9e6025a514c": "tarifa",
+    "0e7e2cbf-bada-4969-b728-6ac08ceb8178": "fechaPedido",
+    "26300d88-8505-48af-8cee-019dcafa2abb": "volumenSolicitado",
+    "86c43cdd-1ef2-4047-bdda-b9fd03c9f2c5": "direccionPedido",
+    "a71f8dba-0476-403b-8044-beea9c7b96fd": "estadoPedido",
+    "84984373-66ca-456f-9f88-86b9a7313ddd": "entregas",
+    "844d7551-671d-4069-9bec-ebbde3d7fe20": "pagos",
+    "e5aa315a-53c0-4164-b73a-bc1b6e9ecda3": "nombre",
+    "5bed6c65-0256-460f-885d-35d4e3300d2f": "tipoCliente",
+    "14539214-9316-48c5-97d5-056ab9e29bdf": "idTarifa",
+    "a390dd9e-9389-4fe0-b2f3-44f984077e00": "idZona",
+    "325452c6-d827-4286-9bd1-6811ed2bd0f8": "tipoCliente",
+    "90be448a-489f-4faa-8e28-db618024df4b": "precioPorM3",
+    "3ddf41e7-ecdf-4b15-a996-907e03b534f6": "fechaVigencia",
+    "e813f30b-8440-4db1-b155-4b0701e7ec5d": "|",
+    "e2808695-bb2b-478e-a862-c932d02012c6": "idTarifa",
+    "0df94ed4-1e93-4f0b-8749-0d20af236a29": "idZona",
+    "7b257dd8-5d79-4108-9f2b-593d704422c4": "tipoCliente",
+    "62a8121f-0e84-4eb0-9afe-0a370dd80c9e": "precioPorM3",
+    "4386cf89-9df9-4f54-a94c-a907560446b2": "fechaVigencia",
+    "963bd181-5b0a-40b7-8920-36cba63ceb8a": "idRuta",
+    "22782a5f-bc22-43ac-8f49-a1244d60429d": "origen",
+    "5c44cbd2-63ab-48d9-90fe-1e1d357a8191": "destino",
+    "db1699e0-c525-4168-98ab-e22419e70d59": "distancia",
+    "68a93994-5ea3-4372-8c2c-4fd79853193b": "descripcion",
+    "338839bf-f993-4b40-8050-60b693e55eda": "idMantenimiento",
+    "d8920e8a-2a34-4b75-88df-bc2c59e2d55c": "tipoMantenimiento",
+    "c6cb53ac-79d5-41b0-9502-ebf068ff4fe0": "fechaMantenimiento",
+    "dfc57d3e-0d39-4bc4-88d2-d2cbc245ad49": "costo",
+    "c4e9c2c9-10a9-4942-b30b-bf4dc2b6151f": "descripcion",
+    "0e6093df-d551-40d6-b7e4-6adba9696535": "idTurno",
+    "e4669f73-83fe-46be-ba45-ba25e9817d06": "inicioTurno",
+    "ca0e65a4-e50e-41e9-bd93-dc9227356b2f": "finTurno",
+    "361a6ef3-2c7f-4980-9ca9-29718a9977a8": "idEntrega",
+    "c43344e8-0904-4964-9d37-bce37cf9190f": "conductor",
+    "8c6a4c11-6553-4413-8a11-6f43caeea792": "idConductor",
+    "613e11a1-c684-43a2-b436-ef1bf585948f": "nombreCompleto",
+    "51860a86-6ab2-4951-b429-6e25b202247d": "camion",
+    "e598583b-c591-4eb1-bd10-62cc2f9b4114": "idCamion",
+    "b264f2dc-3172-4162-a948-5392563b4b85": "placa",
+    "0d913e66-8d5a-4333-b003-22f04e464c70": "ruta",
+    "815bb67e-a14d-4559-9cf2-1bba51e7f900": "idRuta",
+    "41977037-b1fa-475a-addc-b75108b9cc1b": "idZona",
+    "ab36cf37-7e3d-45c4-88af-3ccd36ae049e": "origen",
+    "d9f9fed3-b024-42c6-b1c0-6911a2749f34": "destino",
+    "1ba281fe-fe50-49ec-b642-3d0bc4d438f1": "fechaEntrega",
+    "e9204647-fd56-4d69-8782-511f92b0fe10": "volumenEntregado",
+    "960b9589-278d-4822-ac3e-2441b42665be": "estadoEntrega",
+    "5aaf2f4c-0445-46cc-89ce-d3d2168c8c9d": "incidencias",
+    "ef57f7c2-c289-48d8-b0a1-7c9958947ef8": "tipoIncidencia",
+    "f746c755-05a8-47dd-bbbb-23e2aded951e": "idIncidencia",
+    "c8baa281-6dbb-4850-899f-1fe28ab128fd": "descripcion",
+    "eac85699-8308-4369-9e3a-286a21713148": "fechaIncidencia",
+    "e8735e23-80b3-4435-b199-ca9b0cc66a98": "estadoIncidencia",
+    "a26bb4f4-8fb6-45f9-bee1-95d6118e4ac5": "idPago",
+    "1ff5e22f-66f5-4904-991d-7a450689684a": "metodoPago",
+    "d0d67795-f45e-43fe-96dd-ff42c045fab0": "idMetodoPago",
+    "f5d96a0b-ae2d-4682-9c4a-a35a23d40fe9": "nombreMetodo",
+    "891961b7-eb6d-4de2-a829-ee9ba8f5eaa0": "fechaPago",
+    "538ba101-924c-484e-8c29-18f3428009f4": "monto",
+    "2796c78b-dba1-412e-af01-09bd6040d1b6": "estadoPago",
+    "808fdef9-712c-48c6-9306-c227dd055619": "comprobante",
+    "afa7e620-6532-417d-9bab-3e65c6fdc6f9": "fk_empresas_idEmpresa_to_Conductores_empresaId",
+    "22c0e58a-e7e7-4c44-9e90-b0e11a8190ac": "fk_empresas_idEmpresa_to_camiones_empresaId",
+    "1745617c-d84d-4670-9776-198f12c37cf4": "fk_metodosPago_idMetodoPago_to_pedidos_pagos.[0].metodoPago.idMetodoPago",
+    "7a2e2317-1448-4e59-8bba-0b9042d761fb": "fk_camiones_idCamion_to_pedidos_entregas.[0].camion.idCamion",
+    "9894c96b-d17c-4a06-bdaa-388fa96b0311": "fk_Conductores_idConductor_to_pedidos_entregas.[0].conductor.idConductor",
+    "a98934d9-b94b-41f1-b613-b5ce9bb4805d": "fk_empresas_tarifas.[0].idTarifa_to_pedidos_tarifa.idTarifa",
+    "cc5552e8-1733-46ba-b4cd-9b92c78b2a88": "fk_zonas_idZona_to_pedidos_tarifa.idZona",
+    "17197078-1315-4c3d-aec9-47e31e6be8a2": "fk_zonas_idZona_to_empresas_tarifas.[0].idZona",
+    "a227bde6-fc62-47e5-adb8-60ed0a713097": "fk_clientes_idCliente_to_pedidos_cliente.idCliente",
+    "0b942fec-3a20-4a5c-baeb-77c521e60a94": "fk_zonas_idZona_to_clientes_idZona",
+    "1ba21745-bff3-48cd-b366-0bccabbe7b50": "fk_empresas_idEmpresa_to_clientes_idEmpresa",
+    "b65a9b76-d8b0-4451-a9f3-e97dda37e3a0": "fk_zonas_rutas.[0].idRuta_to_pedidos_entregas.[0].ruta.idRuta",
+    "b4587950-1e06-4a63-9d92-1fe01dc4d1d5": "fk_zonas_idZona_to_pedidos_entregas.[0].ruta.idZona",
+    "84e2aea3-9771-4878-986d-682c7275a53c": "fechaEmision",
+    "30e2c831-c2ef-436e-ae09-1d8c25564206": "tipoComprobante",
+    "727012c9-f222-4997-bb34-38f3f34b317c": "numeroComprobante",
+    "c70f98ac-643a-4925-9635-4acdc00418d7": "idComprobante"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "12d2ffe7-f066-45e1-940d-c480c6eab476"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "4199616b-dffb-47fc-a384-815978974025"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "4d08551d-0de7-4c81-aea7-e9b18ab3504e"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "businessGlossaries": [],
+  "businessGlossaryTerms": [],
+  "dbVersion": "v8.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2026-11-23T04:08:22.622Z",
+  "GUID": "b5986e4b-3f64-4aee-82e4-b90b2fba1729",
+  "isLineageEnabled": false,
+  "lastModifTS": "2026-11-27T01:30:16.280Z",
+  "persistenceSchemaVersion": "9",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "9.0.1"
+  },
+  "hackoladeMeta": {
+    "validationErrors": {
+      "modelName": false
+    }
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "ce9a0daa-b113-4dfd-8a1a-6b6571ac6a92",
+            "x": 1545.5999995231628,
+            "y": 1356.9999990463257,
+            "width": 289,
+            "height": 253,
+            "color": {}
+          },
+          {
+            "GUID": "45c52f74-12c8-4ed8-8272-124d8e4d6862",
+            "x": 1775.9999985694885,
+            "y": 1064,
+            "width": 276,
+            "height": 217,
+            "color": {}
+          },
+          {
+            "GUID": "cbff893b-2c70-4a36-a0a2-d0ceede872b5",
+            "x": 2034.9999980926514,
+            "y": 1883.9999980926514,
+            "width": 241,
+            "height": 73,
+            "color": {}
+          },
+          {
+            "GUID": "2e42a821-40a3-4ce1-a287-31269ef2db64",
+            "x": 1064,
+            "y": 1685.9999980926514,
+            "width": 328,
+            "height": 271,
+            "color": {}
+          },
+          {
+            "GUID": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209",
+            "x": 1432,
+            "y": 1694.9999980926514,
+            "width": 259,
+            "height": 253,
+            "color": {}
+          },
+          {
+            "GUID": "d4584ef7-ff78-4d38-b232-12d5a099d72b",
+            "x": 1747.9999990463257,
+            "y": 1715.9999980926514,
+            "width": 209,
+            "height": 181,
+            "color": {}
+          },
+          {
+            "GUID": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac",
+            "x": 1645.2777768241035,
+            "y": 2072.999997138977,
+            "width": 373,
+            "height": 1024,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 1000,
+            "y": 1000,
+            "GUID": "bdc05564-e81a-4c35-ae84-9f7e437ba021"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300,
+          "options": []
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "ea6b7fb7-1a8e-495b-97ef-ae9e79d74209"
+          },
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "a7ecdaec-f50b-4b79-9f64-3b4bc55ae7ac"
+          },
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "d4584ef7-ff78-4d38-b232-12d5a099d72b"
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}
